@@ -1,0 +1,97 @@
+# ────────────────────────────────────────────────
+# bashrc — Bash Configuration
+# ────────────────────────────────────────────────
+# PURPOSE : Bash-specific config + load shared architecture.
+# RULE    : Only put bash-specific things here.
+#           Everything shared lives in commonshell.sh → config/
+# ────────────────────────────────────────────────
+[ -n "$ZSH_VERSION" ] && return
+[ -z "$BASH_VERSION" ] && return
+# ============================
+# System Defaults
+# ============================
+# Source Fedora system-wide bash config first.
+# WHY FIRST: sets up system PATH, umask, and base aliases.
+#            our config layers on top of this.
+if [ -f /etc/bashrc ]; then
+  . /etc/bashrc
+fi
+
+# ============================
+# Non-Interactive Guard
+# ============================
+# If shell is not interactive (e.g. running a script), stop here.
+# WHY: aliases and prompts are meaningless in non-interactive shells.
+#      Loading them wastes time and can cause issues in scripts.
+case $- in
+  *i*) ;;        # interactive — continue loading
+    *) return ;; # non-interactive — stop here
+esac
+
+# ============================
+# Shared Shell Config
+# ============================
+# Loads entire layered architecture:
+# env.sh → functions.sh → aliases.sh → paths.sh → tools/*.sh
+COMMON_SHELL="${HOME}/.commonshell.sh"
+
+if [ -f "${COMMON_SHELL}" ]; then
+  . "${COMMON_SHELL}"
+else
+  printf "⚠ .commonshell.sh not found at %s\n" "${COMMON_SHELL}"
+  printf "  Run: cd ~/dotfiles && ./install.sh\n"
+fi
+
+unset COMMON_SHELL
+
+# ============================
+# Bash-Only Options
+# ============================
+# These are bash-specific settings that have no zsh equivalent
+
+# cdspell: auto-correct minor typos in cd commands
+# checkwinsize: update LINES and COLUMNS after each command
+# histappend: append to history file instead of overwriting it
+shopt -s cdspell
+shopt -s checkwinsize
+shopt -s histappend
+
+# ============================
+# Bash History
+# ============================
+# HISTFILE: where bash writes history (zsh uses its own file)
+export HISTFILE="$HOME/.bash_history"
+export HISTTIMEFORMAT="%Y-%m-%d %H:%M:%S  "  # timestamp every command
+
+# ============================
+# FZF Keybindings (bash-specific)
+# ============================
+# zshrc uses 'fzf --zsh', bash uses the key-bindings file directly
+if [ -f /usr/share/fzf/shell/key-bindings.bash ]; then
+  . /usr/share/fzf/shell/key-bindings.bash
+fi
+
+# ============================
+# Modular Config (~/.bashrc.d/)
+# ============================
+# Any .sh file in ~/.bashrc.d/ is automatically loaded.
+# WHY: machine-specific config that shouldn't go in the shared repo
+#      lives here — credentials, work-specific paths, etc.
+# nullglob: prevents literal "*.sh" string if directory is empty
+shopt -s nullglob
+for rc in "${HOME}"/.bashrc.d/*.sh; do
+  . "$rc"
+done
+shopt -u nullglob
+
+# ============================
+# Local Overrides
+# ============================
+# ~/.bash_local: machine-specific config not tracked in git.
+# Use this for: API keys, work paths, anything you don't want on GitHub.
+[ -f "${HOME}/.bash_local" ] && . "${HOME}/.bash_local"
+
+# ============================
+# Reload alias (bash-specific)
+# ============================
+alias reload='exec bash'
