@@ -3,8 +3,6 @@
 # ========================
 # PURPOSE : Python aliases and venv workflow.
 # YOUR SETUP: python3 at /usr/bin/python3
-# PHILOSOPHY: every Python project should have its own .venv.
-#   These functions make it fast enough that you have no excuse not to.
 # ========================
 
 command -v python3 > /dev/null 2>&1 || return 0
@@ -27,10 +25,11 @@ mkvenv() {
   echo "Python: $(python --version)"
 }
 
-# --- activate: smart venv activator ---
+# --- venv_activate: smart venv activator ---
 # Checks .venv, venv, env in that order
-# Usage: activate  (from inside any project dir)
-activate() {
+# Renamed to avoid conflict with the activate script inside venvs
+# Usage: venv_activate
+venv_activate() {
   if [ -f ".venv/bin/activate" ]; then
     . .venv/bin/activate
   elif [ -f "venv/bin/activate" ]; then
@@ -44,19 +43,19 @@ activate() {
   echo "Activated: $(which python)"
 }
 
+# alias so you can still type 'activate' to call it
+alias activate='venv_activate'
+
 # --- pip workflow ---
 alias pipreqs='pip3 freeze > requirements.txt'
 alias pipinstall='pip3 install -r requirements.txt'
 alias pipup='pip3 install --upgrade pip'
 
-# --- Python debugging helpers ---
-# pypath: show where Python is looking for modules (debug import errors)
-# pywhich: confirm which python binary is active
+# --- Python path debugging ---
 alias pypath='python3 -c "import sys; [print(p) for p in sys.path]"'
 alias pywhich='python3 -c "import sys; print(sys.executable)"'
 
-# --- HTTP server for quick file sharing ---
-# pyserve: serve current directory over HTTP on port 8000
+# --- Quick HTTP server ---
 # Usage: pyserve       → http://localhost:8000
 #        pyserve 9000  → http://localhost:9000
 pyserve() {

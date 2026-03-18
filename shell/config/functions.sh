@@ -190,12 +190,12 @@ gclone() {
 #      This safely removes only merged branches — nothing unmerged is touched.
 #      Never removes main, master, dev, or develop even if merged.
 #
-# Usage: gclean
+# Usage: git_clean_branches
 # Example:
 #   # before: main, feature/auth (merged), fix/typo (merged), feature/wip (not merged)
-#   gclean
+#   git_clean_branches
 #   # after:  main, feature/wip
-gclean() {
+git_clean_branches() {
   git branch --merged main \
     | grep -v '^\*\|main\|master\|dev\|develop' \
     | xargs -n 1 git branch -d

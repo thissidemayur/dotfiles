@@ -133,6 +133,7 @@ alias gstp='git stash pop'            # restore last stash
 alias gfetch='git fetch --all --prune' # fetch all remotes, remove deleted branches
 alias gmerge='git merge --no-ff'      # merge with a merge commit always (no fast-forward)
 alias grebase='git rebase -i HEAD~5'  # interactive rebase last 5 commits
+alias gclean='git_clean_branches'
 
 # ========================
 # Editors
@@ -174,8 +175,6 @@ alias py='python3'                     # python3 is the default everywhere now
 alias pip='pip3'                       # same — pip3 explicitly
 alias pythonv='python3 --version'
 alias venv='python3 -m venv .venv'    # create venv in current dir
-alias activate='source .venv/bin/activate'  # activate local venv
-alias deactivate='deactivate'         # explicit for muscle memory
 
 # ========================
 # Node / Bun
@@ -284,3 +283,4 @@ alias weather='curl -s wttr.in'
 
 # --- reload shell config without restarting ---
 alias src='source ~/.zshrc'
+alias gclean='git_clean_branches'
