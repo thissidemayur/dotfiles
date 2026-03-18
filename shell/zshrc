@@ -1,0 +1,117 @@
+# ============================
+# zshrc — Zsh Configuration
+# ============================
+# PURPOSE : Zsh-specific configuration only.
+# RULE    : Only put things here that ONLY work in zsh.
+#           Aliases, exports, functions → commonshell.sh → config/
+#           If it works in bash too → it does NOT belong here.
+# LOADS   : p10k → OMZ → commonshell → zsh-only options → plugins
+# ============================
+
+# ============================
+# Powerlevel10k Instant Prompt
+# ============================
+# MUST be at the very top of zshrc — before anything else.
+# WHY: p10k renders the prompt immediately while the rest of zshrc
+#      loads in the background. Moving this down breaks instant prompt.
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
+# ============================
+# Oh My Zsh
+# ============================
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME="powerlevel10k/powerlevel10k"
+
+# --- Plugins ---
+# WHY THESE FOUR:
+#   git              : adds g aliases and git prompt info
+#   zsh-autosuggestions  : ghost text suggestions from history
+#   zsh-syntax-highlighting : commands turn green/red before you hit enter
+#   zsh-autopair     : auto-closes brackets, quotes, parens
+# NOTE: autosuggestions and syntax-highlighting are loaded by OMZ here.
+#       Do NOT source them manually below — that loads them twice.
+plugins=(
+  git
+  zsh-autosuggestions
+  zsh-syntax-highlighting
+  zsh-autopair
+)
+
+# Load OMZ — must come after plugins=() definition
+source "$ZSH/oh-my-zsh.sh"
+
+# ============================
+# Powerlevel10k Config
+# ============================
+[[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh
+
+# ============================
+# Shared Shell Config
+# ============================
+# This loads the entire layered architecture:
+# env.sh → functions.sh → aliases.sh → paths.sh → tools/*.sh
+[[ -f "$HOME/.commonshell.sh" ]] && source "$HOME/.commonshell.sh"
+
+# ============================
+# Zsh-Only Options
+# ============================
+# WHY INSIDE if ZSH_VERSION: defensive guard — these setopt commands
+# are zsh-only syntax and would error in bash if this file were
+# accidentally sourced there.
+if [ -n "$ZSH_VERSION" ]; then
+  setopt AUTO_CD              # type a dir name to cd into it
+  setopt CORRECT              # suggest corrections for mistyped commands
+  setopt SHARE_HISTORY        # share history across all open terminals
+  setopt INC_APPEND_HISTORY   # write to history file immediately, not on exit
+  setopt HIST_IGNORE_DUPS     # don't record duplicate consecutive commands
+  setopt HIST_IGNORE_ALL_DUPS # remove all earlier duplicates of a command
+  setopt HIST_SAVE_NO_DUPS    # don't write duplicates to history file
+  setopt NULL_GLOB            # don't error if glob matches nothing — just skip
+fi
+
+# ============================
+# Completions
+# ============================
+# compinit: initialize zsh completion system
+# -u flag: skip security check on completion files (safe on personal machine)
+# WHY AFTER OMZ: OMZ sets up its own completion paths first
+autoload -U compinit && compinit -u
+
+# ============================
+# Plugin Initializations (zsh-only)
+# ============================
+
+# --- Zoxide: smart cd replacement ---
+# eval here not in commonshell because 'zoxide init zsh' generates
+# zsh-specific code — the bash version would be 'zoxide init bash'
+eval "$(zoxide init zsh)"
+
+# --- FZF: fuzzy finder keybindings ---
+# --zsh flag generates zsh-specific keybinding code
+# Gives you: Ctrl+R (history), Ctrl+T (files), Alt+C (cd)
+eval "$(fzf --zsh)"
+
+# --- History substring search ---
+# Lets you type partial command then arrow up to find matches
+# Must load AFTER syntax-highlighting or keybindings break
+[[ -f /usr/share/zsh-history-substring-search/zsh-history-substring-search.zsh ]] && \
+  source /usr/share/zsh-history-substring-search/zsh-history-substring-search.zsh
+
+# Bind arrow keys to substring search
+[[ -n "${key[Up]}"   ]] && bindkey "${key[Up]}"   history-substring-search-up
+[[ -n "${key[Down]}" ]] && bindkey "${key[Down]}" history-substring-search-down
+
+# --- Bun completions ---
+[[ -s "$HOME/.bun/_bun" ]] && source "$HOME/.bun/_bun"
+
+# ============================
+# P10k instant prompt setting
+# ============================
+typeset -g POWERLEVEL9K_INSTANT_PROMPT=quiet
+
+# ============================
+# Reload alias (zsh-specific)
+# ============================
+alias reload='exec zsh'
