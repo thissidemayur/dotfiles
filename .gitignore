@@ -1,0 +1,14 @@
+# Never accidentally commit secrets
+*.env
+*.secret
+.env.local
+secrets/
+private/
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Shell history — never commit this
+.bash_history
+.zsh_history
