@@ -83,6 +83,32 @@ dotfiles/
 
 ---
 
+## Scripts
+
+| Script | Purpose | Usage |
+|---|---|---|
+| `scripts/bootstrap.sh` | Install full dev environment on any machine | `bash scripts/bootstrap.sh` |
+| `scripts/total_installed_software_check.sh` | Scan all installed tools | `bash scripts/total_installed_software_check.sh` |
+
+### Bootstrap on a New Machine
+
+**Linux (Fedora/RHEL/Ubuntu/Debian/Arch):**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/thissidemayur/dotfiles/main/scripts/bootstrap.sh | bash
+```
+
+**macOS:**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/thissidemayur/dotfiles/main/scripts/bootstrap.sh | bash
+```
+
+Supports `--minimal` (core tools only) and `--full` (everything including OMZ, Node globals, AWS).
+
+
+---
+
 ## Architecture
 
 Two principles run through everything here.
