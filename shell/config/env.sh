@@ -31,3 +31,4 @@ export XDG_CACHE_HOME="$HOME/.cache"
 
 # --- Development ---
 export BUN_INSTALL="$HOME/.bun"
+export GOPATH="$HOME/go"
