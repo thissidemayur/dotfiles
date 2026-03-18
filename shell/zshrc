@@ -34,9 +34,17 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 #       Do NOT source them manually below — that loads them twice.
 plugins=(
   git
+  docker
+  kubectl
+  terraform
+  npm
+  sudo
+  copypath
+  web-search
   zsh-autosuggestions
   zsh-syntax-highlighting
   zsh-autopair
+  zsh-history-substring-search
 )
 
 # Load OMZ — must come after plugins=() definition
