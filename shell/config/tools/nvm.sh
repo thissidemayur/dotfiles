@@ -13,7 +13,7 @@
 [ -s "$NVM_DIR/nvm.sh" ] || return 0
 
 _nvm_lazy_load() {
-  unset -f node npm npx nvm yarn pnpm bun 2>/dev/null
+  unset -f node npm npx nvm yarn pnpm 2>/dev/null
   [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
   [ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
 }
@@ -23,4 +23,3 @@ npm()   { _nvm_lazy_load; npm   "$@"; }
 npx()   { _nvm_lazy_load; npx   "$@"; }
 nvm()   { _nvm_lazy_load; nvm   "$@"; }
 pnpm()  { _nvm_lazy_load; pnpm  "$@"; }
-bun()   { _nvm_lazy_load; bun   "$@"; }

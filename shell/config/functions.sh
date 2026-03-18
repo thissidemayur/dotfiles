@@ -47,6 +47,7 @@ add_to_path() {
 #   They must be in PATH before any tool file tries to use those binaries.
 add_to_path "$HOME/.local/bin"
 add_to_path "$HOME/.cargo/bin"
+add_to_path "$HOME/.bun/bin"
 
 # ========================
 # Directory & Navigation

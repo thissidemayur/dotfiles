@@ -47,13 +47,3 @@ for tool in docker podman kubectl helm terraform ansible act aws \
     && echo "FOUND : $tool ($(which $tool))" \
     || echo "MISSING: $tool"
 done
-EOF
-
-chmod +x ~/dotfiles/scripts/total_installed_software_check.sh
-
-# Commit everything
-cd ~/dotfiles
-git add .
-git commit -m "docs: add README, INSTALL, ALIASES, TOOLS — complete documentation"
-git push origin main
-git log --oneline
